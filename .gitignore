@@ -1,0 +1,14 @@
+# Godot-generated files.
+.godot/
+.import/
+
+# Workspace-local tooling and build output.
+.tools/
+builds/
+
+# Export credentials can contain signing secrets.
+export_credentials.cfg
+
+# Temporary and imported localization files.
+*.tmp
+*.translation

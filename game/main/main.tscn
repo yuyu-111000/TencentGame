@@ -1,0 +1,124 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://game/main/main.gd" id="1_main"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_panel"]
+bg_color = Color(0.075, 0.086, 0.118, 0.96)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.2, 0.224, 0.29, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+content_margin_left = 36.0
+content_margin_top = 32.0
+content_margin_right = 36.0
+content_margin_bottom = 32.0
+
+[node name="Main" type="Node"]
+script = ExtResource("1_main")
+
+[node name="RoomRoot" type="Node2D" parent="."]
+
+[node name="UIRoot" type="CanvasLayer" parent="."]
+
+[node name="Screen" type="Control" parent="UIRoot"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="ColorRect" parent="UIRoot/Screen"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.027, 0.031, 0.043, 1)
+
+[node name="Center" type="CenterContainer" parent="UIRoot/Screen"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_top = 40.0
+offset_right = -40.0
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="UIRoot/Screen/Center"]
+custom_minimum_size = Vector2(700, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBox_panel")
+
+[node name="Content" type="VBoxContainer" parent="UIRoot/Screen/Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Eyebrow" type="Label" parent="UIRoot/Screen/Center/Panel/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.72, 0.88, 1)
+theme_override_font_sizes/font_size = 14
+text = "INTERNAL PREPARATION BUILD"
+horizontal_alignment = 1
+
+[node name="Title" type="Label" parent="UIRoot/Screen/Center/Panel/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94, 0.95, 0.98, 1)
+theme_override_font_sizes/font_size = 42
+text = "Memory Project"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="UIRoot/Screen/Center/Panel/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.68, 0.7, 0.76, 1)
+theme_override_font_sizes/font_size = 18
+text = "2D narrative puzzle prototype"
+horizontal_alignment = 1
+
+[node name="Divider" type="HSeparator" parent="UIRoot/Screen/Center/Panel/Content"]
+layout_mode = 2
+
+[node name="Status" type="Label" parent="UIRoot/Screen/Center/Panel/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.82, 0.84, 0.9, 1)
+text = "Preparing project..."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Actions" type="HBoxContainer" parent="UIRoot/Screen/Center/Panel/Content"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="ToggleMemory" type="Button" parent="UIRoot/Screen/Center/Panel/Content/Actions"]
+layout_mode = 2
+text = "Toggle test memory"
+
+[node name="Save" type="Button" parent="UIRoot/Screen/Center/Panel/Content/Actions"]
+layout_mode = 2
+text = "Save"
+
+[node name="Load" type="Button" parent="UIRoot/Screen/Center/Panel/Content/Actions"]
+layout_mode = 2
+text = "Load"
+
+[node name="ResetState" type="Button" parent="UIRoot/Screen/Center/Panel/Content/Actions"]
+layout_mode = 2
+text = "Reset runtime"
+
+[connection signal="pressed" from="UIRoot/Screen/Center/Panel/Content/Actions/ToggleMemory" to="." method="_on_toggle_memory_pressed"]
+[connection signal="pressed" from="UIRoot/Screen/Center/Panel/Content/Actions/Save" to="." method="_on_save_pressed"]
+[connection signal="pressed" from="UIRoot/Screen/Center/Panel/Content/Actions/Load" to="." method="_on_load_pressed"]
+[connection signal="pressed" from="UIRoot/Screen/Center/Panel/Content/Actions/ResetState" to="." method="_on_reset_state_pressed"]

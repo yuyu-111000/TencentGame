@@ -1,0 +1,27 @@
+; Engine configuration file.
+; Prefer editing this file from the Godot editor once the project is open.
+
+config_version=5
+
+[application]
+
+config/name="TencentGame2026"
+run/main_scene="res://game/main/main.tscn"
+config/features=PackedStringArray("4.6", "GL Compatibility")
+
+[autoload]
+
+GameState="*res://game/state/game_state.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.027, 0.031, 0.043, 1)
