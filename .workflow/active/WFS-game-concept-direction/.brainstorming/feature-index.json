@@ -1,0 +1,58 @@
+[
+  {
+    "id": "F-001",
+    "title": "创作罗盘",
+    "slug": "creative-compass",
+    "roles_contributing": [
+      "subject-matter-expert",
+      "ux-expert",
+      "product-manager"
+    ],
+    "conflict_count": 3,
+    "priority": "P0",
+    "status": "candidate_spec",
+    "output": ".workflow/active/WFS-game-concept-direction/.brainstorming/feature-specs/F-001-creative-compass.md"
+  },
+  {
+    "id": "F-002",
+    "title": "玩家认知推理循环",
+    "slug": "player-reasoning-loop",
+    "roles_contributing": [
+      "subject-matter-expert",
+      "ux-expert",
+      "product-manager"
+    ],
+    "conflict_count": 3,
+    "priority": "P0",
+    "status": "prototype_rule",
+    "output": ".workflow/active/WFS-game-concept-direction/.brainstorming/feature-specs/F-002-player-reasoning-loop.md"
+  },
+  {
+    "id": "F-003",
+    "title": "分阶段决策路线",
+    "slug": "staged-decision-roadmap",
+    "roles_contributing": [
+      "subject-matter-expert",
+      "ux-expert",
+      "product-manager"
+    ],
+    "conflict_count": 2,
+    "priority": "P0",
+    "status": "process_baseline",
+    "output": ".workflow/active/WFS-game-concept-direction/.brainstorming/feature-specs/F-003-staged-decision-roadmap.md"
+  },
+  {
+    "id": "F-004",
+    "title": "第一次创作会议与首切片",
+    "slug": "first-workshop-and-slice",
+    "roles_contributing": [
+      "subject-matter-expert",
+      "ux-expert",
+      "product-manager"
+    ],
+    "conflict_count": 2,
+    "priority": "P0",
+    "status": "ready_for_workshop",
+    "output": ".workflow/active/WFS-game-concept-direction/.brainstorming/feature-specs/F-004-first-workshop-and-slice.md"
+  }
+]

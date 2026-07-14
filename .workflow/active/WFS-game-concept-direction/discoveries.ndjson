@@ -1,0 +1,9 @@
+{"ts":"2026-07-14T23:30:00+08:00","worker":"R1","type":"design_pattern","data":{"name":"共同误判","rationale":"玩家与失忆主角基于相同的不完整证据形成合理判断，再由环境证据修正。","applicability":"所有记忆段落"}}
+{"ts":"2026-07-14T23:30:00+08:00","worker":"R1","type":"requirement","data":{"title":"记忆必须改变当下行动","priority":"P0","source":"narrative-analysis"}}
+{"ts":"2026-07-14T23:30:00+08:00","worker":"R1","type":"risk","data":{"area":"主题反转","severity":"medium","mitigation":"提前公平放置线索，结尾落在人物选择而非秘密揭晓。"}}
+{"ts":"2026-07-14T23:30:00+08:00","worker":"R2","type":"design_pattern","data":{"name":"行动—假设—反证—修正—回应","rationale":"让想起记忆成为玩家行为而非被动观看。","applicability":"核心玩法循环"}}
+{"ts":"2026-07-14T23:30:00+08:00","worker":"R2","type":"requirement","data":{"title":"每个关键结论有两条支持线索和一条可察觉反证","priority":"P0","source":"ux-analysis"}}
+{"ts":"2026-07-14T23:30:00+08:00","worker":"R2","type":"constraint","data":{"type":"interaction","description":"首个切片最多三种核心动词，密码锁不能只要求抄数字。","impact":"降低学习和实现成本"}}
+{"ts":"2026-07-14T23:30:00+08:00","worker":"R3","type":"design_pattern","data":{"name":"可撤销的主题假设","rationale":"先选原型主题和备选，首个切片试玩后自动复审。","applicability":"创作决策"}}
+{"ts":"2026-07-14T23:30:00+08:00","worker":"R3","type":"constraint","data":{"type":"scope","description":"1 名主角、1 段核心关系、3–4 场景、3 段记忆、2 个正式谜题、1 个主结局。","impact":"保护 9 月 15 日交付"}}
+{"ts":"2026-07-14T23:30:00+08:00","worker":"R3","type":"requirement","data":{"title":"8–12 分钟垂直切片形成完整因果闭环","priority":"P0","source":"production-analysis"}}

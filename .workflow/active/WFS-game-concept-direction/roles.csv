@@ -1,0 +1,4 @@
+id,role,title,focus,deps,wave,status,findings,output_files,error
+"R1","subject-matter-expert","叙事主题顾问","主题命题、人物关系、记忆真相与情绪余味","","1","completed","先决定可争辩的主题命题；用主角、一名核心关系对象和一名见证者形成骨架；失忆须制造共同误判并让当前任务复演过去冲突。",".workflow/active/WFS-game-concept-direction/.brainstorming/subject-matter-expert/analysis.md",""
+"R2","ux-expert","玩家体验顾问","核心循环、探索反馈、谜题叙事化与信息释放","","1","completed","核心体验为行动、形成假设、发现反证、修正理解、世界回应；关键结论至少两条支持线索和一条可察觉反证；记忆后永久改变旧交互。",".workflow/active/WFS-game-concept-direction/.brainstorming/ux-expert/analysis.md",""
+"R3","product-manager","制作与范围顾问","决策优先级、垂直切片、范围控制与会议产物","","1","completed","决策按主题假设、玩家认知变化、单段因果链、批量内容、表现润色推进；首轮会议只需形成主题卡、玩家承诺、真相表、切片卡和范围卡。",".workflow/active/WFS-game-concept-direction/.brainstorming/product-manager/analysis.md",""

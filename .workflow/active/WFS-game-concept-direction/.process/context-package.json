@@ -1,0 +1,16 @@
+{
+  "confirmed_concept": {
+    "format": "2D narrative-first game with light puzzles",
+    "premise": "The protagonist has forgotten their past and recovers memories by completing tasks.",
+    "engine": "Godot 4.6.3 Standard with GDScript",
+    "competition": "2026 Tencent Game Awards, Main Area — Free Creative Track",
+    "target_length": "20–30 minute competition demo"
+  },
+  "current_problem": "The team has no theme or shared discussion direction and does not know which decisions must be made first.",
+  "constraints": [
+    "Do not require the complete story before prototyping.",
+    "Separate immediate decisions from decisions that can wait.",
+    "Keep scope suitable for the 2026-09-15 submission deadline.",
+    "Do not invent fixed plot facts without labeling them as options."
+  ]
+}
