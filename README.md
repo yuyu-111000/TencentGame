@@ -1,8 +1,8 @@
 # TencentGame2026
 
-Preparation project for a small-team 2D narrative puzzle game: the protagonist
-has lost their memories and gradually reconstructs them through tasks,
-exploration, and puzzles.
+Godot project for *Nameless Town*, a first-person fixed-view narrative puzzle
+game. The player explores by clicking scene hotspots, switching compositions,
+inspecting objects, and observing how unreliable memories alter the same space.
 
 ## Fixed technical baseline
 
@@ -43,8 +43,10 @@ free state, save, validation, and main-scene smoke tests.
 
 ```text
 game/
-  main/       Stable room/UI shell and preparation screen
-  state/      Cross-scene story state and versioned save service
+  core/         Story event orchestration and fixed-view routing
+  interaction/  Scene-view data and clickable hotspots
+  main/         Apartment first-person greybox
+  state/        Cross-scene story state and versioned save service
 tests/        Headless tests that return a non-zero process code on failure
 docs/         Product constraints, competition checklist, and rights tracking
 builds/       Planned, ignored local export directory
@@ -61,9 +63,16 @@ puzzle.study_clock.solved
 Do not put runtime progress into dialogue resources or individual scene scripts.
 `GameState` is the current source of truth for small cross-scene facts.
 
-## Next implementation boundary
+## Current playable greybox
 
-The next vertical-slice work should add one room, basic player movement, one
-interactable object, and one short dialogue. A general quest editor, inventory,
-branching expression language, or reusable puzzle framework should wait until a
-second real use case proves it is needed.
+The apartment greybox now supports:
+
+- fixed first-person views for the bedroom, hallway, kitchen, and mirror;
+- dynamically generated hotspots for navigation and narrative events;
+- notebook, medal, radio, sleep, and mirror-awakening state changes;
+- save/load restoration of the current view and narrative state.
+
+The next vertical-slice boundary is to replace text compositions with layered
+placeholder art, add transitions and inspection overlays, and implement the
+notebook UI. A general quest editor, free-form inventory, or universal puzzle
+framework should still wait for a second real use case.

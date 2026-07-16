@@ -1,22 +1,33 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://game/main/main.gd" id="1_main"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBox_panel"]
-bg_color = Color(0.075, 0.086, 0.118, 0.96)
+[sub_resource type="StyleBoxFlat" id="StyleBox_view"]
+bg_color = Color(0.105, 0.094, 0.082, 1)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
-border_color = Color(0.2, 0.224, 0.29, 1)
-corner_radius_top_left = 12
-corner_radius_top_right = 12
-corner_radius_bottom_right = 12
-corner_radius_bottom_left = 12
-content_margin_left = 36.0
-content_margin_top = 32.0
-content_margin_right = 36.0
-content_margin_bottom = 32.0
+border_color = Color(0.32, 0.275, 0.22, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+content_margin_left = 42.0
+content_margin_top = 36.0
+content_margin_right = 42.0
+content_margin_bottom = 36.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_status"]
+bg_color = Color(0.04, 0.038, 0.035, 0.92)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+content_margin_left = 20.0
+content_margin_top = 16.0
+content_margin_right = 20.0
+content_margin_bottom = 16.0
 
 [node name="Main" type="Node"]
 script = ExtResource("1_main")
@@ -41,84 +52,107 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-color = Color(0.027, 0.031, 0.043, 1)
+color = Color(0.025, 0.024, 0.022, 1)
 
-[node name="Center" type="CenterContainer" parent="UIRoot/Screen"]
+[node name="Margin" type="MarginContainer" parent="UIRoot/Screen"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 40.0
-offset_top = 40.0
-offset_right = -40.0
-offset_bottom = -40.0
+offset_left = 52.0
+offset_top = 36.0
+offset_right = -52.0
+offset_bottom = -36.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Panel" type="PanelContainer" parent="UIRoot/Screen/Center"]
-custom_minimum_size = Vector2(700, 0)
+[node name="Layout" type="VBoxContainer" parent="UIRoot/Screen/Margin"]
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBox_panel")
+theme_override_constants/separation = 16
 
-[node name="Content" type="VBoxContainer" parent="UIRoot/Screen/Center/Panel"]
-layout_mode = 2
-theme_override_constants/separation = 18
-
-[node name="Eyebrow" type="Label" parent="UIRoot/Screen/Center/Panel/Content"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.45, 0.72, 0.88, 1)
-theme_override_font_sizes/font_size = 14
-text = "INTERNAL PREPARATION BUILD"
-horizontal_alignment = 1
-
-[node name="Title" type="Label" parent="UIRoot/Screen/Center/Panel/Content"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.94, 0.95, 0.98, 1)
-theme_override_font_sizes/font_size = 42
-text = "Memory Project"
-horizontal_alignment = 1
-
-[node name="Subtitle" type="Label" parent="UIRoot/Screen/Center/Panel/Content"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.68, 0.7, 0.76, 1)
-theme_override_font_sizes/font_size = 18
-text = "2D narrative puzzle prototype"
-horizontal_alignment = 1
-
-[node name="Divider" type="HSeparator" parent="UIRoot/Screen/Center/Panel/Content"]
+[node name="Header" type="HBoxContainer" parent="UIRoot/Screen/Margin/Layout"]
 layout_mode = 2
 
-[node name="Status" type="Label" parent="UIRoot/Screen/Center/Panel/Content"]
+[node name="GameTitle" type="Label" parent="UIRoot/Screen/Margin/Layout/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.83, 0.77, 0.65, 1)
+theme_override_font_sizes/font_size = 20
+text = "无名之镇 · APARTMENT GREYBOX"
+
+[node name="Day" type="Label" parent="UIRoot/Screen/Margin/Layout/Header"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.82, 0.84, 0.9, 1)
-text = "Preparing project..."
-horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.68, 0.64, 0.58, 1)
+theme_override_font_sizes/font_size = 18
+text = "Day 1"
+
+[node name="View" type="PanelContainer" parent="UIRoot/Screen/Margin/Layout"]
+custom_minimum_size = Vector2(0, 400)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBox_view")
+
+[node name="ViewContent" type="VBoxContainer" parent="UIRoot/Screen/Margin/Layout/View"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="ViewTitle" type="Label" parent="UIRoot/Screen/Margin/Layout/View/ViewContent"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.91, 0.82, 1)
+theme_override_font_sizes/font_size = 34
+text = "公寓"
+
+[node name="ViewDescription" type="Label" parent="UIRoot/Screen/Margin/Layout/View/ViewContent"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.78, 0.75, 0.69, 1)
+theme_override_font_sizes/font_size = 20
+text = "正在恢复视角……"
+autowrap_mode = 2
+
+[node name="Prompt" type="Label" parent="UIRoot/Screen/Margin/Layout/View/ViewContent"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.52, 0.47, 1)
+text = "你要观察什么？"
+
+[node name="Hotspots" type="VBoxContainer" parent="UIRoot/Screen/Margin/Layout/View/ViewContent"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Status" type="PanelContainer" parent="UIRoot/Screen/Margin/Layout"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBox_status")
+
+[node name="StatusText" type="Label" parent="UIRoot/Screen/Margin/Layout/Status"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.86, 0.84, 0.8, 1)
+text = "……"
 vertical_alignment = 1
+autowrap_mode = 2
 
-[node name="Actions" type="HBoxContainer" parent="UIRoot/Screen/Center/Panel/Content"]
+[node name="Actions" type="HBoxContainer" parent="UIRoot/Screen/Margin/Layout"]
 layout_mode = 2
-theme_override_constants/separation = 12
-alignment = 1
+theme_override_constants/separation = 10
+alignment = 2
 
-[node name="ToggleMemory" type="Button" parent="UIRoot/Screen/Center/Panel/Content/Actions"]
+[node name="Save" type="Button" parent="UIRoot/Screen/Margin/Layout/Actions"]
 layout_mode = 2
-text = "Toggle test memory"
+text = "保存"
 
-[node name="Save" type="Button" parent="UIRoot/Screen/Center/Panel/Content/Actions"]
+[node name="Load" type="Button" parent="UIRoot/Screen/Margin/Layout/Actions"]
 layout_mode = 2
-text = "Save"
+text = "读取"
 
-[node name="Load" type="Button" parent="UIRoot/Screen/Center/Panel/Content/Actions"]
+[node name="ResetState" type="Button" parent="UIRoot/Screen/Margin/Layout/Actions"]
 layout_mode = 2
-text = "Load"
+text = "重置灰盒"
 
-[node name="ResetState" type="Button" parent="UIRoot/Screen/Center/Panel/Content/Actions"]
-layout_mode = 2
-text = "Reset runtime"
-
-[connection signal="pressed" from="UIRoot/Screen/Center/Panel/Content/Actions/ToggleMemory" to="." method="_on_toggle_memory_pressed"]
-[connection signal="pressed" from="UIRoot/Screen/Center/Panel/Content/Actions/Save" to="." method="_on_save_pressed"]
-[connection signal="pressed" from="UIRoot/Screen/Center/Panel/Content/Actions/Load" to="." method="_on_load_pressed"]
-[connection signal="pressed" from="UIRoot/Screen/Center/Panel/Content/Actions/ResetState" to="." method="_on_reset_state_pressed"]
+[connection signal="pressed" from="UIRoot/Screen/Margin/Layout/Actions/Save" to="." method="_on_save_pressed"]
+[connection signal="pressed" from="UIRoot/Screen/Margin/Layout/Actions/Load" to="." method="_on_load_pressed"]
+[connection signal="pressed" from="UIRoot/Screen/Margin/Layout/Actions/ResetState" to="." method="_on_reset_state_pressed"]

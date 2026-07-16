@@ -2,6 +2,10 @@ extends SceneTree
 
 const GAME_STATE_SCRIPT := preload("res://game/state/game_state.gd")
 const SAVE_SERVICE_SCRIPT := preload("res://game/state/save_service.gd")
+const STORY_DIRECTOR_SCRIPT := preload("res://game/core/story_director.gd")
+const VIEW_ROUTER_SCRIPT := preload("res://game/core/view_router.gd")
+const SCENE_VIEW_SCRIPT := preload("res://game/interaction/scene_view.gd")
+const HOTSPOT_SCRIPT := preload("res://game/interaction/hotspot.gd")
 const MAIN_SCENE := preload("res://game/main/main.tscn")
 const TEST_SAVE_PATH := "user://tencent_game_2026_test_save.json"
 
@@ -18,6 +22,9 @@ func _run() -> void:
 	_test_values_and_validation()
 	_test_snapshots()
 	_test_save_round_trip_and_errors()
+	_test_scene_view_and_hotspot()
+	_test_view_router()
+	_test_story_director()
 	await _test_main_scene_smoke()
 
 	if _failures.is_empty():
@@ -249,6 +256,104 @@ func _test_save_round_trip_and_errors() -> void:
 	state.free()
 
 
+func _test_scene_view_and_hotspot() -> void:
+	var state := GAME_STATE_SCRIPT.new()
+	var locked_view := SCENE_VIEW_SCRIPT.new(
+		&"apartment.mirror",
+		"Mirror",
+		"A dusty mirror.",
+		[],
+		&"inventory.notebook.obtained"
+	)
+	_expect_true(locked_view.is_valid(), "a configured scene view is valid")
+	_expect_false(locked_view.can_enter(state), "a scene view honors its required flag")
+	state.set_flag(&"inventory.notebook.obtained")
+	_expect_true(locked_view.can_enter(state), "required flag unlocks a scene view")
+
+	var invalid_view := SCENE_VIEW_SCRIPT.new(&"", "", "")
+	_expect_false(invalid_view.is_valid(), "empty scene view data is rejected")
+
+	var hotspot := HOTSPOT_SCRIPT.new()
+	_expect_false(hotspot.configure({}), "empty hotspot definition is rejected")
+	_expect_true(hotspot.configure({
+		"id": "mirror.inspect",
+		"label": "Inspect",
+		"action": "event",
+		"target": "event.mirror",
+		"required_flag": "clue.mirror.ready",
+	}), "valid hotspot definition is accepted")
+	hotspot.refresh_availability(state)
+	_expect_true(hotspot.disabled, "hotspot is disabled while its requirement is missing")
+	state.set_flag(&"clue.mirror.ready")
+	hotspot.refresh_availability(state)
+	_expect_false(hotspot.disabled, "hotspot becomes available when requirement is met")
+	hotspot.free()
+	state.free()
+
+
+func _test_view_router() -> void:
+	var state := GAME_STATE_SCRIPT.new()
+	var router := VIEW_ROUTER_SCRIPT.new()
+	root.add_child(router)
+	_expect_true(router.setup(state), "view router accepts a valid state")
+	var incompatible_state := Node.new()
+	_expect_false(router.setup(incompatible_state), "view router rejects an incompatible state")
+	incompatible_state.free()
+	_expect_true(router.setup(state), "view router can retain a valid state after rejection")
+	var bedroom := SCENE_VIEW_SCRIPT.new(&"apartment.bedroom", "Bedroom", "Room")
+	var mirror := SCENE_VIEW_SCRIPT.new(
+		&"apartment.mirror", "Mirror", "Mirror", [], &"mirror.unlocked"
+	)
+	_expect_true(router.register_view(bedroom), "view router registers a view")
+	_expect_false(router.register_view(bedroom), "view router rejects duplicate views")
+	_expect_true(router.register_view(mirror), "view router registers a locked view")
+	_expect_false(router.open_view(&"missing"), "view router rejects unknown views")
+	_expect_true(router.open_view(&"apartment.bedroom"), "view router opens an available view")
+	_expect_true(router.has_view(&"apartment.bedroom"), "view router reports registered views")
+	_expect_equal(
+		state.get_value(&"world.current_view"),
+		"apartment.bedroom",
+		"view router persists the current view ID"
+	)
+	_expect_false(router.open_view(&"apartment.mirror"), "view router rejects a locked view")
+	state.set_flag(&"mirror.unlocked")
+	_expect_true(router.open_view(&"apartment.mirror"), "view router opens an unlocked view")
+	_expect_equal(router.get_current_view(), mirror, "view router exposes its current view")
+	router.queue_free()
+	state.free()
+
+
+func _test_story_director() -> void:
+	var state := GAME_STATE_SCRIPT.new()
+	var director := STORY_DIRECTOR_SCRIPT.new()
+	root.add_child(director)
+	_expect_true(director.setup(state), "story director accepts a valid state")
+	var incompatible_state := Node.new()
+	_expect_false(director.setup(incompatible_state), "story director rejects an incompatible state")
+	incompatible_state.free()
+	_expect_true(director.setup(state), "story director can retain a valid state after rejection")
+	_expect_true(director.register_event(&"event.test", {
+		"required_flags": ["clue.ready"],
+		"completion_flag": "event.test.completed",
+		"set_flags": ["memory.test.unlocked"],
+		"set_values": {"world.day": 2},
+	}), "story director registers an event")
+	_expect_false(
+		director.register_event(&"event.test", {}),
+		"story director rejects duplicate event IDs"
+	)
+	_expect_false(director.trigger_event(&"event.missing"), "unknown story event is rejected")
+	_expect_false(director.trigger_event(&"event.test"), "event requirements are enforced")
+	state.set_flag(&"clue.ready")
+	_expect_true(director.trigger_event(&"event.test"), "eligible story event is applied")
+	_expect_true(state.has_flag(&"event.test.completed"), "event completion is recorded")
+	_expect_true(state.has_flag(&"memory.test.unlocked"), "event flags are applied")
+	_expect_equal(state.get_value(&"world.day"), 2, "event values are applied")
+	_expect_false(director.trigger_event(&"event.test"), "completed one-shot event is not repeated")
+	director.queue_free()
+	state.free()
+
+
 func _test_main_scene_smoke() -> void:
 	var autoload_state := GAME_STATE_SCRIPT.new()
 	autoload_state.name = "GameState"
@@ -261,10 +366,16 @@ func _test_main_scene_smoke() -> void:
 	_expect_true(main.is_inside_tree(), "main scene enters the scene tree")
 	_expect_true(main.has_node("RoomRoot"), "main scene exposes a room root")
 	_expect_true(main.has_node("UIRoot/Screen"), "main scene exposes a UI root")
-	_expect_true(main.get_node_or_null("%Status") is Label, "main status label is available")
+	_expect_true(main.get_node_or_null("%StatusText") is Label, "main status label is available")
 	_expect_true(
-		"Project booted successfully." in main.get_node("%Status").text,
+		"公寓灰盒已启动" in main.get_node("%StatusText").text,
 		"main scene completes its ready path"
+	)
+	_expect_true(main.get_node_or_null("%ViewTitle") is Label, "main view title is available")
+	_expect_true(main.get_node_or_null("%Hotspots") is VBoxContainer, "main hotspot container is available")
+	_expect_true(
+		main.get_node("%Hotspots").get_child_count() >= 4,
+		"main bedroom view exposes clickable hotspots"
 	)
 	main.queue_free()
 	autoload_state.queue_free()
